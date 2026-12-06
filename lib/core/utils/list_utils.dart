@@ -9,7 +9,6 @@ Map<K, List<T>> groupBy<T, K>(List<T> items, K Function(T item) keyOf) {
     final key = keyOf(item);
     (groups[key] ??= <T>[]).add(item);
   }
-
   return groups;
 }
 

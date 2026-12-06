@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:frudence/core/constants/time_constants.dart';
 import 'package:frudence/core/utils/constants/date_time_constants.dart';
 import 'package:frudence/core/utils/formatter.dart';
@@ -6,42 +7,51 @@ import 'package:frudence/core/utils/list_utils.dart';
 import 'package:frudence/core/widgets/horizontal_scroll.dart';
 import 'package:frudence/features/transaction/data/dummy/sample_transactions.dart';
 import 'package:frudence/features/transaction/domain/entities/transaction.dart';
+import 'package:frudence/features/transaction/presentation/cubit/transaction_cubit.dart';
 import 'package:frudence/features/transaction/presentation/widgets/transaction_balance_header.dart';
 import 'package:frudence/features/transaction/presentation/widgets/transaction_box.dart';
 
-class TransactionPage extends StatefulWidget {
-  const TransactionPage({
-    super.key
-  });
-
-  @override
-  State<TransactionPage> createState() => _TransactionPageState();
-}
-
-class _TransactionPageState extends State<TransactionPage> {
-  String? _selectedMonth;
+class TransactionPage extends StatelessWidget {
+  const TransactionPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    return BlocProvider<TransactionCubit>(
+      create: (_) => TransactionCubit(sampleTransactions),
+      child: BlocBuilder<TransactionCubit, TransactionState>(
+        builder: _buildContent,
+      ),
+    );
+  }
+
+  Widget _buildContent(BuildContext context, TransactionState state) {
+    final transactions = state.transactions;
+    final selectedMonth = state.selectedMonth;
+    final selectedIndex = selectedMonth == null
+        ? null
+        : selectedMonth.month - 1;
+
+    const displayedYear = 2026; // Year represented by the sample data.
+
     final transactionsGroupByDates = groupBy(
-      sampleTransactions,
+      transactions,
       (item) => item.occurredAt,
     ).entries.toList();
-    final totalExpense = sampleTransactions.fold<double>(
+    final totalExpense = transactions.fold<double>(
       0.0,
       (total, transaction) =>
-        total + (transaction.transactionType == TransactionType.expense
-          ? transaction.amount
-          : 0.0
-        )
+          total +
+          (transaction.transactionType == TransactionType.expense
+              ? transaction.amount
+              : 0.0),
     );
-    final totalIncome = sampleTransactions.fold<double>(
+    final totalIncome = transactions.fold<double>(
       0.0,
       (total, transaction) =>
-        total + (transaction.transactionType == TransactionType.income
-          ? transaction.amount
-          : 0.0  
-      )
+          total +
+          (transaction.transactionType == TransactionType.income
+              ? transaction.amount
+              : 0.0),
     );
 
     return Container(
@@ -52,27 +62,33 @@ class _TransactionPageState extends State<TransactionPage> {
             HorizontalScroll(
               spacing: 48,
               verticalPadding: 16,
-              selectedIndex: _selectedMonth == null ? null : months.indexOf(_selectedMonth!),
+              selectedIndex: selectedIndex,
               children: [
-                for (final month in months)
+                for (var index = 0; index < months.length; index++)
                   Semantics(
-                    selected: _selectedMonth == month,
+                    selected: selectedIndex == index,
                     button: true,
                     child: InkWell(
-                      onTap: () => setState(() => _selectedMonth = month),
+                      onTap: () => context.read<TransactionCubit>().selectMonth(
+                        displayedYear,
+                        index + 1,
+                      ),
                       child: Text(
-                        month,
+                        months[index],
                         style: TextStyle(
-                          fontWeight: _selectedMonth == month
-                            ? FontWeight.bold
-                            : FontWeight.normal
-                        )
-                      )
-                    )
-                  )
-              ]
+                          fontWeight: selectedIndex == index
+                              ? FontWeight.bold
+                              : FontWeight.normal,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
             ),
-            TransactionBalanceHeader(expense: totalExpense, income: totalIncome),
+            TransactionBalanceHeader(
+              expense: totalExpense,
+              income: totalIncome,
+            ),
             Expanded(
               child: ListView.builder(
                 itemCount: transactionsGroupByDates.length,
@@ -92,7 +108,8 @@ class _TransactionPageState extends State<TransactionPage> {
                         style: Theme.of(context).textTheme.labelLarge,
                       ),
                       ...group.value.map(
-                        (transaction) => TransactionBox(transaction: transaction),
+                        (transaction) =>
+                            TransactionBox(transaction: transaction),
                       ),
                     ],
                   );
@@ -101,7 +118,7 @@ class _TransactionPageState extends State<TransactionPage> {
             ),
           ],
         ),
-      )
+      ),
     );
   }
 }
