@@ -2,13 +2,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:frudence/features/transaction/domain/entities/transaction.dart';
 
 class TransactionState {
+
+  final DateTime? selectedMonth;
+  final List<Transaction> transactions;
+
   TransactionState({
     required this.selectedMonth,
     required Iterable<Transaction> transactions
   }) : transactions = List.unmodifiable(transactions);
-
-  final DateTime? selectedMonth;
-  final List<Transaction> transactions;
 }
 
 class TransactionCubit extends Cubit<TransactionState> {
