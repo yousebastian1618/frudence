@@ -7,7 +7,7 @@ final sampleTransactions = [
     subCategoryId: 'cat_building',
     transactionType: TransactionType.income,
     name: "Monthly salary",
-    occurredAt: DateTime(2026, 9, 7, 17, 30),
+    occurredAt: DateTime(2026, 12, 7, 17, 30),
     amount: 4200.23,
     note: 'This is node'
   ),
@@ -16,7 +16,7 @@ final sampleTransactions = [
     categoryId: 'cat_shopping',
     transactionType: TransactionType.expense,
     name: "Laptop",
-    occurredAt: DateTime(2026, 9, 3, 17, 30),
+    occurredAt: DateTime(2026, 12, 3, 17, 30),
     amount: 1200.56
   ),
   Transaction(
@@ -24,7 +24,7 @@ final sampleTransactions = [
     categoryId: 'cat_bank',
     transactionType: TransactionType.income,
     name: "Reimbursement",
-    occurredAt: DateTime(2026, 9, 3, 17, 30),
+    occurredAt: DateTime(2026, 12, 4, 17, 30),
     amount: 367.98,
     note: 'This is node'
   ),
@@ -33,7 +33,7 @@ final sampleTransactions = [
     categoryId: 'cat_foot',
     transactionType: TransactionType.expense,
     name: "McDonald's",
-    occurredAt: DateTime(2026, 9, 7, 17, 30),
+    occurredAt: DateTime(2026, 12, 7, 17, 30),
     amount: 12.90
   )
 ];

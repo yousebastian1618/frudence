@@ -17,7 +17,7 @@ class TransactionPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<TransactionCubit>(
-      create: (_) => TransactionCubit(sampleTransactions),
+      create: (_) => TransactionCubit(DateTime.now(), sampleTransactions),
       child: BlocBuilder<TransactionCubit, TransactionState>(
         builder: _buildContent,
       ),
@@ -26,12 +26,8 @@ class TransactionPage extends StatelessWidget {
 
   Widget _buildContent(BuildContext context, TransactionState state) {
     final transactions = state.transactions;
-    final selectedMonth = state.selectedMonth;
-    final selectedIndex = selectedMonth == null
-        ? null
-        : selectedMonth.month - 1;
-
-    const displayedYear = 2026; // Year represented by the sample data.
+    final selectedTransactionDate = state.selectedTransactionDate;
+    final selectedIndex = selectedTransactionDate.month - 1;
 
     final transactionsGroupByDates = groupBy(
       transactions,
@@ -70,7 +66,7 @@ class TransactionPage extends StatelessWidget {
                     button: true,
                     child: InkWell(
                       onTap: () => context.read<TransactionCubit>().selectMonth(
-                        displayedYear,
+                        selectedTransactionDate.year,
                         index + 1,
                       ),
                       child: Text(

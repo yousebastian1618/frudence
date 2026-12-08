@@ -2,40 +2,49 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:frudence/features/transaction/domain/entities/transaction.dart';
 
 class TransactionState {
-
-  final DateTime? selectedMonth;
+  final DateTime selectedTransactionDate;
   final List<Transaction> transactions;
 
   TransactionState({
-    required this.selectedMonth,
-    required Iterable<Transaction> transactions
+    required this.selectedTransactionDate,
+    required Iterable<Transaction> transactions,
   }) : transactions = List.unmodifiable(transactions);
 }
 
 class TransactionCubit extends Cubit<TransactionState> {
-  factory TransactionCubit(Iterable<Transaction> transactions) {
-    return TransactionCubit._(List<Transaction>.unmodifiable(transactions));
+  factory TransactionCubit(
+    DateTime selectedTransactionDate,
+    Iterable<Transaction> transactions,
+  ) {
+    return TransactionCubit._(
+      List<Transaction>.unmodifiable(transactions),
+      DateTime(selectedTransactionDate.year, selectedTransactionDate.month),
+    );
   }
 
-  TransactionCubit._(this._allTransactions)
-    : super(TransactionState(
-      selectedMonth: null,
-      transactions: _allTransactions
-    ));
+  TransactionCubit._(this._allTransactions, DateTime selectedTransactionDate)
+    : super(_stateForMonth(_allTransactions, selectedTransactionDate));
 
   final List<Transaction> _allTransactions;
 
   void selectMonth(int year, int month) {
-    final selectedMonth = DateTime(year, month);
-    if (state.selectedMonth == selectedMonth) return;
+    final selectedTransactionDate = DateTime(year, month);
+    if (state.selectedTransactionDate == selectedTransactionDate) return;
 
-    emit(TransactionState(
-      selectedMonth: selectedMonth,
-      transactions: _allTransactions.where(
+    emit(_stateForMonth(_allTransactions, selectedTransactionDate));
+  }
+
+  static TransactionState _stateForMonth(
+    List<Transaction> transactions,
+    DateTime selectedTransactionDate,
+  ) {
+    return TransactionState(
+      selectedTransactionDate: selectedTransactionDate,
+      transactions: transactions.where(
         (transaction) =>
-          transaction.occurredAt.year == year &&
-          transaction.occurredAt.month == month
-      )
-    ));
+            transaction.occurredAt.year == selectedTransactionDate.year &&
+            transaction.occurredAt.month == selectedTransactionDate.month,
+      ),
+    );
   }
 }
