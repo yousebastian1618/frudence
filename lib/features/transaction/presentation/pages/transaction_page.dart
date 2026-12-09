@@ -50,71 +50,80 @@ class TransactionPage extends StatelessWidget {
               : 0.0),
     );
 
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 12),
-      child: SafeArea(
-        child: Column(
-          children: [
-            HorizontalScroll(
-              spacing: 48,
-              verticalPadding: 16,
-              selectedIndex: selectedIndex,
-              children: [
-                for (var index = 0; index < months.length; index++)
-                  Semantics(
-                    selected: selectedIndex == index,
-                    button: true,
-                    child: InkWell(
-                      onTap: () => context.read<TransactionCubit>().selectMonth(
-                        selectedTransactionDate.year,
-                        index + 1,
-                      ),
-                      child: Text(
-                        months[index],
-                        style: TextStyle(
-                          fontWeight: selectedIndex == index
-                              ? FontWeight.bold
-                              : FontWeight.normal,
+    return Scaffold(
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          // Open add transaction form
+        },
+        child: const Icon(Icons.add),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+      body: Container(
+        padding: EdgeInsets.symmetric(horizontal: 12),
+        child: SafeArea(
+          child: Column(
+            children: [
+              HorizontalScroll(
+                spacing: 48,
+                verticalPadding: 16,
+                selectedIndex: selectedIndex,
+                children: [
+                  for (var index = 0; index < months.length; index++)
+                    Semantics(
+                      selected: selectedIndex == index,
+                      button: true,
+                      child: InkWell(
+                        onTap: () => context.read<TransactionCubit>().selectMonth(
+                          selectedTransactionDate.year,
+                          index + 1,
+                        ),
+                        child: Text(
+                          months[index],
+                          style: TextStyle(
+                            fontWeight: selectedIndex == index
+                                ? FontWeight.bold
+                                : FontWeight.normal,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-              ],
-            ),
-            TransactionBalanceHeader(
-              expense: totalExpense,
-              income: totalIncome,
-            ),
-            Expanded(
-              child: ListView.builder(
-                itemCount: transactionsGroupByDates.length,
-                itemBuilder: (context, index) {
-                  final group = transactionsGroupByDates[index];
-
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        dateTimeFormatter(group.key, [
-                          DateFormatElement.weekday,
-                          DateTimeFormatSeparator.comma,
-                          DateFormatElement.month,
-                          DateFormatElement.dd,
-                        ]),
-                        style: Theme.of(context).textTheme.labelLarge,
-                      ),
-                      ...group.value.map(
-                        (transaction) =>
-                            TransactionBox(transaction: transaction),
-                      ),
-                    ],
-                  );
-                },
+                ],
               ),
-            ),
-          ],
+              TransactionBalanceHeader(
+                expense: totalExpense,
+                income: totalIncome,
+              ),
+              Expanded(
+                child: ListView.builder(
+                  itemCount: transactionsGroupByDates.length,
+                  itemBuilder: (context, index) {
+                    final group = transactionsGroupByDates[index];
+
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          dateTimeFormatter(group.key, [
+                            DateFormatElement.weekday,
+                            DateTimeFormatSeparator.comma,
+                            DateFormatElement.month,
+                            DateFormatElement.dd,
+                          ]),
+                          style: Theme.of(context).textTheme.labelLarge,
+                        ),
+                        ...group.value.map(
+                          (transaction) =>
+                              TransactionBox(transaction: transaction),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
         ),
-      ),
+      )
     );
   }
 }
