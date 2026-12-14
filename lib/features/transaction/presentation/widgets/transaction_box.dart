@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frudence/app/theme/app_colors.dart';
+import 'package:frudence/app/theme/app_spacing.dart';
 import 'package:frudence/core/utils/color_utils.dart';
 import 'package:frudence/core/utils/formatter.dart';
 import 'package:frudence/core/utils/list_utils.dart';
@@ -25,7 +26,7 @@ class TransactionBox extends StatelessWidget {
     
     return Container(
       width: double.infinity,
-      height: 80,
+      height: AppSpacing.spacing80,
       alignment: Alignment.center,
       child: Row(
         children: [
@@ -35,7 +36,7 @@ class TransactionBox extends StatelessWidget {
               children: [
                 if (category != null) ...[
                   CategoryIcon(category: category),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: AppSpacing.defaultSpacing),
                 ],
                 Expanded(
                   child: Column(
@@ -58,8 +59,8 @@ class TransactionBox extends StatelessWidget {
                             children: [
                               Image.asset(
                                 subCategory.imageUrl,
-                                width: 20,
-                                height: 20,
+                                width: AppSpacing.spacing20,
+                                height: AppSpacing.spacing20,
                                 fit: BoxFit.contain
                               ),
                               Flexible(
@@ -68,7 +69,7 @@ class TransactionBox extends StatelessWidget {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
-                                    fontSize: 12
+                                    fontSize: AppSpacing.defaultFontSize
                                   )
                                 )
                               )
@@ -85,7 +86,7 @@ class TransactionBox extends StatelessWidget {
           if (transaction.note != null) ...[
             TappableNote(note: transaction.note!)
           ],
-          const SizedBox(width: 12),
+          const SizedBox(width: AppSpacing.defaultSpacing),
           Text(
             currencyFormatter(transaction.amount),
             style: TextStyle(

@@ -1,0 +1,65 @@
+class AppSpacing {
+  AppSpacing._();
+
+  static const double defaultFontSize = 12;
+
+  static const double spacing4 = 4;
+  static const double smallSpacing = 6;
+  static const double spacing8 = 8;
+  static const double spacing10 = 10;
+  static const double defaultSpacing = 12;
+  static const double spacing14 = 14;
+  static const double spacing16 = 16;
+  static const double spacing18 = 18;
+  static const double spacing20 = 20;
+  static const double spacing22 = 22;
+  static const double largeSpacing = 24;
+  static const double spacing26 = 26;
+  static const double spacing28 = 28;
+  static const double spacing30 = 30;
+  static const double spacing32 = 32;
+  static const double spacing34 = 34;
+  static const double spacing36 = 36;
+  static const double spacing38 = 38;
+  static const double spacing40 = 40;
+  static const double spacing42 = 42;
+  static const double spacing44 = 44;
+  static const double spacing46 = 46;
+  static const double xLargeSpacing = 48;
+  static const double spacing50 = 50;
+  static const double spacing52 = 52;
+  static const double spacing54 = 54;
+  static const double spacing56 = 56;
+  static const double spacing58 = 58;
+  static const double spacing60 = 60;
+  static const double spacing62 = 62;
+  static const double spacing64 = 64;
+  static const double spacing66 = 66;
+  static const double spacing68 = 68;
+  static const double spacing70 = 70;
+  static const double spacing72 = 72;
+  static const double spacing74 = 74;
+  static const double spacing76 = 76;
+  static const double spacing78 = 78;
+  static const double spacing80 = 80;
+  static const double spacing82 = 82;
+  static const double spacing84 = 84;
+  static const double spacing86 = 86;
+  static const double spacing88 = 88;
+  static const double spacing90 = 90;
+  static const double spacing92 = 92;
+  static const double spacing94 = 94;
+  static const double xxLargeSpacing = 96;
+  static const double spacing98 = 98;
+
+  static const double radius2 = 2;
+  static const double smallRadius = 4;
+  static const double radius6 = 6;
+  static const double defaultRadius = 8;
+  static const double radius10 = 10;
+  static const double largeRadius = 12;
+  static const double radius14 = 14;
+  static const double xLargeRadius = 16;
+  static const double radius18 = 18;
+  static const double radius20 = 20;
+}

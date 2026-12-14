@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:frudence/app/theme/app_spacing.dart';
 import 'package:frudence/core/constants/time_constants.dart';
 import 'package:frudence/core/utils/constants/date_time_constants.dart';
 import 'package:frudence/core/utils/formatter.dart';
@@ -29,10 +30,13 @@ class TransactionPage extends StatelessWidget {
     final selectedTransactionDate = state.selectedTransactionDate;
     final selectedIndex = selectedTransactionDate.month - 1;
 
+    // Group Transactions by dates    
     final transactionsGroupByDates = groupBy(
       transactions,
       (item) => item.occurredAt,
     ).entries.toList();
+
+    // Calculate the total expense
     final totalExpense = transactions.fold<double>(
       0.0,
       (total, transaction) =>
@@ -41,6 +45,8 @@ class TransactionPage extends StatelessWidget {
               ? transaction.amount
               : 0.0),
     );
+
+    // Calculate the total income
     final totalIncome = transactions.fold<double>(
       0.0,
       (total, transaction) =>
@@ -59,13 +65,15 @@ class TransactionPage extends StatelessWidget {
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       body: Container(
-        padding: EdgeInsets.symmetric(horizontal: 12),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.defaultSpacing,
+        ),
         child: SafeArea(
           child: Column(
             children: [
               HorizontalScroll(
-                spacing: 48,
-                verticalPadding: 16,
+                spacing: AppSpacing.xLargeSpacing,
+                verticalPadding: AppSpacing.spacing16,
                 selectedIndex: selectedIndex,
                 children: [
                   for (var index = 0; index < months.length; index++)
@@ -73,10 +81,11 @@ class TransactionPage extends StatelessWidget {
                       selected: selectedIndex == index,
                       button: true,
                       child: InkWell(
-                        onTap: () => context.read<TransactionCubit>().selectMonth(
-                          selectedTransactionDate.year,
-                          index + 1,
-                        ),
+                        onTap: () =>
+                            context.read<TransactionCubit>().selectMonth(
+                              selectedTransactionDate.year,
+                              index + 1,
+                            ),
                         child: Text(
                           months[index],
                           style: TextStyle(
@@ -123,7 +132,7 @@ class TransactionPage extends StatelessWidget {
             ],
           ),
         ),
-      )
+      ),
     );
   }
 }

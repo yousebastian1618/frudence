@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:frudence/app/theme/app_spacing.dart';
 import 'package:frudence/core/utils/asset_utils.dart';
 
 class TappableNote extends StatefulWidget {
@@ -42,16 +43,16 @@ class _TappableNoteState extends State<TappableNote> {
                   child: Material(
                     elevation: 4,
                     color: const Color(0xFF333333),
-                    borderRadius: BorderRadius.circular(6),
+                    borderRadius: BorderRadius.circular(AppSpacing.radius6),
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 220),
                       child: Padding(
-                        padding: const EdgeInsets.all(10),
+                        padding: const EdgeInsets.all(AppSpacing.spacing10),
                         child: Text(
                           widget.note,
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 12
+                            fontSize: AppSpacing.defaultFontSize
                           )
                         )
                       )
