@@ -58,8 +58,17 @@ class TransactionPage extends StatelessWidget {
 
     return Scaffold(
       floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          // Open add transaction form
+        onPressed: () async {
+          // final transaction = await showModalBottomSheet<Transaction>(
+          //   context: context,
+          //   isScrollControlled: true,
+          //   useSafeArea: true,
+          //   showDragHandle: true,
+          //   builder: (context) => const AddTransactionForm()
+          // );
+          // if (transaction != null && context.mounted) {
+          //   context.read<TransactionCubit>().addTransaction(transaction);
+          // }
         },
         child: const Icon(Icons.add),
       ),
